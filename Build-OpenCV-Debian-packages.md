@@ -29,5 +29,12 @@
 
 # Build on Nvidia TX1 & TX2
 
-TX1: CUDA_ARCH_BIN="5.3"
-TX2: CUDA_ARCH_BIN="6.2"
+If you are using JetPack 3.2 and Python 3.5, you might need to build from source because:
+
+* Default OpenCV 3.3.1 in JetPack only supports Python 2.
+* `opencv-python-aarch64` on PyPI only supports Python 3.4.
+
+JetPack 3.2 includes CUDA 9. Follow the [discussion](https://stackoverflow.com/questions/46584000/cmake-error-variables-are-set-to-notfound) to resolve building issue.
+
+* TX1: CUDA_ARCH_BIN="5.3"
+* TX2: CUDA_ARCH_BIN="6.2"
