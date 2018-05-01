@@ -1,0 +1,1 @@
+Debianization is available in https://github.com/DT42/ncsdk
