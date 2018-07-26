@@ -61,3 +61,11 @@ cmake building logs
 
 * `<opencv>/obj-x86_64-linux-gnu/CMakeFiles/CMakeError.log`
 * `<opencv>/obj-x86_64-linux-gnu/CMakeFiles/CMakeOutput.log`
+
+# Benchmark
+
+```
+$ cd <opencv>/samples/gpu/performance
+$ g++ *cpp -o performance `pkg-config --cflags --libs opencv` -I /usr/local/cuda/include/
+$ ./performance
+```
