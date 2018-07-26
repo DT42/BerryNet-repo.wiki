@@ -1,5 +1,7 @@
 # Build binary packages from source package
 
+Verified tag: `debian/3.2.0+dfsg-4`
+
 1. Download source code w/ Debianization: https://packages.debian.org/source/sid/opencv
 
     ```
@@ -16,15 +18,29 @@
 1. (optional) Prepare building environment
 
     ```
+    $ sudo apt install dh-autoreconf=<matched-version>
+    $ sudo apt install debhelper=<matched-version>
     $ sudo apt-get build-dep opencv
-    $ sudo apt install doxygen libavresample-dev libgdal-dev libgdcm2-dev libgoogle-glog-dev libgphoto2-dev libgtk-3-dev libleptonica-dev libprotobuf-dev libtesseract-dev libvtk6-dev maven-repo-helper protobuf-compiler python3-numpy
-    $ # edit d/control and change debhelper requirement to >= 9
+    $ sudo apt install \
+        doxygen \
+        libavresample-dev \
+        libgdal-dev \
+        libgdcm2-dev \
+        libgoogle-glog-dev \
+        libgphoto2-dev \
+        libgtk-3-dev \
+        libleptonica-dev \
+        libprotobuf-dev \
+        libtesseract-dev \
+        libvtk6-dev \
+        maven-repo-helper \
+        protobuf-compiler
     ```
 
 1. Build Debian binary packages
 
     ```
-    $ dpkg-buildpackage -b
+    $ dpkg-buildpackage -b [-us -uc]
     ```
 
 # Build on Nvidia TX1 & TX2
@@ -38,3 +54,10 @@ JetPack 3.2 includes CUDA 9. Follow the [discussion](https://stackoverflow.com/q
 
 * TX1: CUDA_ARCH_BIN="5.3"
 * TX2: CUDA_ARCH_BIN="6.2"
+
+# Debug
+
+cmake building logs
+
+* `<opencv>/obj-x86_64-linux-gnu/CMakeFiles/CMakeError.log`
+* `<opencv>/obj-x86_64-linux-gnu/CMakeFiles/CMakeOutput.log`
