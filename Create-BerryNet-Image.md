@@ -3,10 +3,21 @@ Steps to release BerryNet image
 1. Download and install Raspbian to SD card.
 
     ```
-    $ unzip -p 2019-04-08-raspbian-stretch.zip | sudo dd of=/dev/sdc bs=4M conv=fsync
+    host $ unzip -p 2019-04-08-raspbian-stretch.zip | sudo dd of=/dev/sdc bs=4M conv=fsync
     ```
 
 1. Boot system and install BerryNet.
 1. Raspbian configurations.
+
+    ```
+    rpi $ sudo raspi-config
+    ```
+
+    * Enable SSH
+    * Enable Camera
+    * Enable OpenGL fake kms
+    * Change locale to en_US.UTF-8
+    * Change keyboard layout to US
+
 1. Create BerryNet image.
 1. Upload BerryNet image to data hosting (S3).
