@@ -3,7 +3,7 @@ Steps to release BerryNet image
 1. Download and install Raspbian to SD card.
 
     ```
-    host $ unzip -p 2019-04-08-raspbian-stretch.zip | sudo dd of=/dev/sdc bs=4M conv=fsync
+    host $ unzip -p 2019-04-08-raspbian-stretch.zip | sudo dd of=/dev/sdc bs=4M conv=fsync status=progress
     ```
 
 1. Ensure BerryNet packages for the release have been pushed and are available on BerryNet repository.
