@@ -22,7 +22,8 @@ Steps to release BerryNet image
 
 1. Remove unused files.
 
-    * Wifi configuration `/etc/wpa_supplicant/wpa_supplicant.conf` 
+    * Delete Wifi configuration `/etc/wpa_supplicant/wpa_supplicant.conf` 
+    * Recover `sdcard:/boot/config.txt` if needed.
 
 1. Create BerryNet image.
 1. Upload BerryNet image to data hosting (S3).
