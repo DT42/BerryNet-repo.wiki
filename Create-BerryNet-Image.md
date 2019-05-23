@@ -26,6 +26,8 @@ Steps to release BerryNet image
 
     * Choose `/usr/share/backgrounds/berrynet-blue.png`
 
+1. Add dashboard to browser bookmark.
+
 1. Remove unused files.
 
     * Delete Wifi configuration `/etc/wpa_supplicant/wpa_supplicant.conf`
