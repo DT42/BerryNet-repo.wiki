@@ -6,6 +6,8 @@ Steps to release BerryNet image
     host $ unzip -p 2019-04-08-raspbian-stretch.zip | sudo dd of=/dev/sdc bs=4M conv=fsync status=progress
     ```
 
+    Note: Filesystem will be auto-resized in booting.
+
 1. Ensure BerryNet packages for the release have been pushed and are available on BerryNet repository.
 1. Boot system and install BerryNet.
 1. Raspbian configurations.
