@@ -31,8 +31,8 @@ Steps to release BerryNet image
     * Delete package cache
 
         ```
-        rpi $ sudo apt-cache clean
-        rpi $ sudo apt-cache autoclean
+        rpi $ sudo apt-get clean
+        rpi $ sudo apt-get autoclean
         ```
 
 1. Create BerryNet image.
