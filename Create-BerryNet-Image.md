@@ -23,6 +23,9 @@ Steps to release BerryNet image
     * Change keyboard layout to US
 
 1. Install `berrynet-wallpapers` package and use BerryNet wallpaper
+
+    * Choose `/usr/share/backgrounds/berrynet-blue.png`
+
 1. Remove unused files.
 
     * Delete Wifi configuration `/etc/wpa_supplicant/wpa_supplicant.conf`
