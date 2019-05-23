@@ -25,7 +25,8 @@ Steps to release BerryNet image
 1. Install `berrynet-wallpapers` package and use BerryNet wallpaper
 1. Remove unused files.
 
-    * Delete Wifi configuration `/etc/wpa_supplicant/wpa_supplicant.conf` 
+    * Delete Wifi configuration `/etc/wpa_supplicant/wpa_supplicant.conf`
+    * Delete `$HOME/.bashrc` 
     * Recover `sdcard:/boot/config.txt` if needed.
     * Delete package cache
 
