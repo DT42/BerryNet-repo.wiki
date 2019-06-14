@@ -3,6 +3,9 @@ To testing or debugging a package, local repository is useful.
 1. Method 1: Create local repo by mini-dinstall
 
     ```
+    # If you use Docker, install dependencies first
+    $ apt-get install -y mini-dinstall vim
+
     $ sudo apt install mini-dinstall
 
     $ cat ~/.dput.cf
@@ -24,6 +27,9 @@ To testing or debugging a package, local repository is useful.
 1. Method 2: Create local repo by dpkg-scanpackages
 
     ```
+    # If you use Docker, install dependencies first
+    $ apt-get install -y dpkg-dev vim
+
     $ mkdir /tmp/debs
     $ cp <debs> /tmp/debs
     $ cd /tmp/debs
