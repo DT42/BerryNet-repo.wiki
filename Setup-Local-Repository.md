@@ -1,14 +1,10 @@
 To testing or debugging a package, local repository is useful.
 
-1. Install mini-dinstall
+1. Method 1: Create local repo by mini-dinstall
 
     ```
     $ sudo apt install mini-dinstall
-    ```
 
-1. Create local repo by mini-dinstall
-
-    ```
     $ cat ~/.dput.cf
     [local]
     fqdn = localhost
@@ -18,17 +14,25 @@ To testing or debugging a package, local repository is useful.
     post_upload_command = mini-dinstall --batch
 
     $ cat ~/.mini-dinstall
-    [DEFAULT]
-    archivedir = ~/archive/
-    ```
+    ...
 
-1. Setup local repo
-
-    Create `/etc/apt/sources.list.d/local.list`
-
-    ```
+    $ cat /etc/apt/sources.list.d/local.list
     deb file:///home/debug/archive xenial/
     deb-src file:///home/debug/archive xenial/
     ```
 
-1. `sudo apt update`
+1. Method 2: Create local repo by dpkg-scanpackages
+
+    ```
+    $ mkdir /tmp/debs
+    $ cp <debs> /tmp/debs
+    $ cd /tmp/debs
+    $ dpkg-scanpackages . /dev/null | gzip -9c > Packages.gz
+
+    $ cat /etc/apt/sources.list.d/local.list
+    deb file:/tmp/debs ./
+
+    # Update local repo by apt-get instead of apt
+    #     apt will give Err
+    $ sudo apt-get update
+    ```
