@@ -1,5 +1,11 @@
 To testing or debugging a package, local repository is useful.
 
+1. Install mini-dinstall
+
+    ```
+    $ sudo apt install mini-dinstall
+    ```
+
 1. Create local repo by mini-dinstall
 
     ```
