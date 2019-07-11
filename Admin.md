@@ -69,3 +69,18 @@ echo "PASSWORD" | gpg --no-tty --batch --passphrase-fd=0 --default-key BDC8D74E6
     $ cp <repo-diffs> git_to_s3_temp/<distribution>
     $ python3 git_to_s3.py
     ```
+
+## Delete or Replace Package
+
+This demand should not happen. Here are the steps if you really need to do this:
+
+1. Delete source and binary packages in <distro> directory.
+1. Re-generate repository files
+
+    `--no-db` is necessary or package replacement. If you remove a package and dput a new one w/ the same version, `<distro>.db` will not be updated, and the generated `Package` will contain the incorrect package information (e.g. `Package` still contains the old dependency info, instead of the updated one).
+
+    Of course, a better way is to bump package's Debian version, instead of replacing it w/ the same version.
+
+    ```
+    $ mini-dinstall --no-db -b -c <mini-dinstall-conf>
+    ```
