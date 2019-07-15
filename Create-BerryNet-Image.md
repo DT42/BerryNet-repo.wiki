@@ -31,7 +31,6 @@ Steps to release BerryNet image
 1. Remove unused files.
 
     * Delete Wifi configuration `/etc/wpa_supplicant/wpa_supplicant.conf`
-    * Delete `$HOME/.bashrc` 
     * Recover `sdcard:/boot/config.txt` if needed.
     * Delete package cache
 
@@ -39,6 +38,8 @@ Steps to release BerryNet image
         rpi $ sudo apt-get clean
         rpi $ sudo apt-get autoclean
         ```
+
+    * Delete `$HOME/.bash_history` 
 
 1. Create BerryNet image.
 1. Upload BerryNet image to data hosting (S3).
