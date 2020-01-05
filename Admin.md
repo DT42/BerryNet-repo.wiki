@@ -26,7 +26,7 @@
     cd BerryNet
     # Scan and download the upstream tarball
     uscan
-    gbp import-orig --pristine-tar ../berrynet_3.9.0.orig.tar.gz
+    gbp import-orig --upstream-tag=upstream/3.9.0 --pristine-tar ../berrynet_3.9.0.orig.tar.gz
     # Debsign will be applied, so ensure the author information is yours.
     gbp dch
     git commit -a -s
