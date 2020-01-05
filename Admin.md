@@ -11,17 +11,27 @@
 
 # Build BerryNet deb
 
-* Steps to upgrade to 3.8.0 release for gbp repo.
+* Steps to upgrade from 3.8.0 to 3.9.0 release for gbp repo.
 
     ```
+    # Upstream release
+    git tag -a v3.9.0
+    git push --tags
+
+    # Debian release
+    #     Don't worry to make any mistake.
+    #     The worst case is to delete the entire build-dir.
+    cd <build-dir>
     gbp clone --pristine-tar --debian-branch=debian/sid git@github.com:DT42/BerryNet.git
     cd BerryNet
+    # Scan and download the upstream tarball
     uscan
-    gbp import-orig --pristine-tar ../berrynet_3.8.0.orig.tar.gz
+    gbp import-orig --pristine-tar ../berrynet_3.9.0.orig.tar.gz
+    # Debsign will be applied, so ensure the author information is yours.
     gbp dch
     git commit -a -s
     gbp buildpackage
-    # modify package and commit.
+    # Modify package and commit.
     debclean ; gbp buildpackage
     gbp dch --release
     git commit -a -s
