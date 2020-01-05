@@ -11,13 +11,14 @@
 
 # Build BerryNet deb
 
-* Steps to upgrade to 3.6.0 release for gbp repo.
+* Steps to upgrade to 3.8.0 release for gbp repo.
 
     ```
     gbp clone --pristine-tar --debian-branch=debian/sid git@github.com:DT42/BerryNet.git
     cd BerryNet
     uscan
-    gbp import-orig --pristine-tar ../berrynet_3.6.0.orig.tar.gz
+    wget -O ../berrynet_3.8.0.orig.tar.gz https://github.com/DT42/BerryNet/archive/upstream/3.8.0.tar.gz
+    gbp import-orig --pristine-tar ../berrynet_3.8.0.orig.tar.gz
     gbp dch
     git commit -a -s
     gbp buildpackage
