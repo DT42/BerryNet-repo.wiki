@@ -40,6 +40,7 @@ Steps to release BerryNet image
         ```
 
     * Delete `$HOME/.bash_history` 
+    * Delete `/var/log/berrynet/*`
 
 1. Create BerryNet image.
 1. Upload BerryNet image to data hosting (S3).
