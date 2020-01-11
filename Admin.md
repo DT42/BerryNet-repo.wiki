@@ -27,6 +27,12 @@
     # Scan and download the upstream tarball
     $ uscan
     $ gbp import-orig --pristine-tar ../berrynet_3.9.0.orig.tar.gz
+    What is the upstream version? [3.9.0] 
+    gbp:info: Importing '../berrynet_3.9.0.orig.tar.gz' to branch 'upstream'...
+    gbp:info: Source package is berrynet
+    gbp:info: Upstream version is 3.9.0
+    gbp:info: Merging to 'debian/sid'
+    gbp:info: Successfully imported version 3.9.0 of ../berrynet_3.9.0.orig.tar.gz
 
     # Debsign will be applied, so ensure the author information is yours.
     $ gbp dch
