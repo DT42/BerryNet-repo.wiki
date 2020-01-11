@@ -38,7 +38,7 @@
     #     1. Debsign will be applied, so ensure the author information is yours.
     #     2. Keep UNRELEASED.
     $ gbp dch
-    # Commit log message: Update upstream source from tag 'upstream/<version>'
+    # Commit log message: New upstream release
     $ git commit -a -s
     $ gbp buildpackage
 
