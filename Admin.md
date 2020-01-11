@@ -100,6 +100,10 @@ echo "PASSWORD" | gpg --no-tty --batch --passphrase-fd=0 --default-key BDC8D74E6
     git-to-s3 is being hosted at https://github.com/bafu/git-to-s3.git
 
     ```
+    # Create repository meta files (run all the steps on gc).
+    $ cp <berrynet-packages> <tmp-dir>
+    $ dput bn-{distribution} <changes-file>  # repeat for all distributions
+
     # integrate with git-to-s3/berrynet.md
     $ cd git-to-s3
     # dir structure in git_to_s3_temp needs to be the same as on S3
