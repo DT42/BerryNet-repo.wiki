@@ -103,7 +103,7 @@ echo "PASSWORD" | gpg --no-tty --batch --passphrase-fd=0 --default-key BDC8D74E6
     # integrate with git-to-s3/berrynet.md
     $ cd git-to-s3
     # dir structure in git_to_s3_temp needs to be the same as on S3
-    # distribution candidates: staging, stretch, buster
+    # distribution candidates: staging, stretch, buster, xenial, bionic
     $ mkdir -p git_to_s3_temp/<distribution>
     $ cp <repo-diffs> git_to_s3_temp/<distribution>
     $ python3 git_to_s3.py
