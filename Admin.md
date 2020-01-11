@@ -33,7 +33,7 @@
     gbp buildpackage
     # Modify package and commit.
     debclean ; gbp buildpackage
-    gbp dch --release
+    gbp dch --release --auto
     git commit -a -s
     gbp buildpackage --git-tag
     ```
