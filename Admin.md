@@ -35,8 +35,8 @@
     gbp:info: Successfully imported version 3.9.0 of ../berrynet_3.9.0.orig.tar.gz
 
     # Notes
-    # 1. Debsign will be applied, so ensure the author information is yours.
-    # 2. Keep UNRELEASED.
+    #     1. Debsign will be applied, so ensure the author information is yours.
+    #     2. Keep UNRELEASED.
     $ gbp dch
     # Commit log message: Update upstream source from tag 'upstream/<version>'
     $ git commit -a -s
