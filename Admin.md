@@ -35,6 +35,7 @@
     debclean ; gbp buildpackage
     gbp dch --release --auto
     git commit -a -s
+    debclean
     gbp buildpackage --git-tag
     ```
 
