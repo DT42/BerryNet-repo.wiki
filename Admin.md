@@ -57,7 +57,8 @@
     ...
     gbp:info: Tagging 3.9.0-1 as debian/3.9.0-1
 
-    # Update the tags to BerryNet repo
+    # Update the debianization and tags to BerryNet repo
+    $ git push
     $ git push --tags
     ```
 
