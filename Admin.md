@@ -14,11 +14,11 @@
 * Steps to upgrade from 3.8.0 to 3.9.0 release for gbp repo.
 
     ```
-    # Create upstream release
+    # 1. Create upstream release
     $ git tag -a v3.9.0
     $ git push --tags
 
-    # Debian release
+    # 2. Create Debian release
     #     Don't worry to make any mistake.
     #     The worst case is to delete the entire build-dir.
     $ cd <build-dir>
