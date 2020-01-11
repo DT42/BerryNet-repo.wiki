@@ -27,13 +27,22 @@
     # Scan and download the upstream tarball
     uscan
     gbp import-orig --pristine-tar ../berrynet_3.9.0.orig.tar.gz
+
     # Debsign will be applied, so ensure the author information is yours.
     gbp dch
+    # Commit log message: Update upstream source from tag 'upstream/<version>'
     git commit -a -s
     gbp buildpackage
-    # Modify package and commit.
-    debclean ; gbp buildpackage
+
+    # Verify package.
+    #
+    # If you find that you need to update / modify the package,
+    # repeat the steps below until everything is ready.
+    debclean
+    gbp buildpackage
+    
     gbp dch --release --auto
+    # Commit log message: <version> release
     git commit -a -s
     debclean
     gbp buildpackage --git-tag
