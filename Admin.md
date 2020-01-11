@@ -15,37 +15,42 @@
 
     ```
     # Upstream release
-    git tag -a v3.9.0
-    git push --tags
+    $ git tag -a v3.9.0
+    $ git push --tags
 
     # Debian release
     #     Don't worry to make any mistake.
     #     The worst case is to delete the entire build-dir.
-    cd <build-dir>
-    gbp clone --pristine-tar --debian-branch=debian/sid git@github.com:DT42/BerryNet.git
-    cd BerryNet
+    $ cd <build-dir>
+    $ gbp clone --pristine-tar --debian-branch=debian/sid git@github.com:DT42/BerryNet.git
+    $ cd BerryNet
     # Scan and download the upstream tarball
-    uscan
-    gbp import-orig --pristine-tar ../berrynet_3.9.0.orig.tar.gz
+    $ uscan
+    $ gbp import-orig --pristine-tar ../berrynet_3.9.0.orig.tar.gz
 
     # Debsign will be applied, so ensure the author information is yours.
-    gbp dch
+    $ gbp dch
     # Commit log message: Update upstream source from tag 'upstream/<version>'
-    git commit -a -s
-    gbp buildpackage
+    $ git commit -a -s
+    $ gbp buildpackage
 
     # Verify package.
     #
     # If you find that you need to update / modify the package,
     # repeat the steps below until everything is ready.
-    debclean
-    gbp buildpackage
+    $ debclean
+    $ gbp buildpackage
     
-    gbp dch --release --auto
+    $ gbp dch --release --auto
     # Commit log message: <version> release
-    git commit -a -s
-    debclean
-    gbp buildpackage --git-tag
+    $ git commit -a -s
+    $ debclean
+    $ gbp buildpackage --git-tag
+    ...
+    gbp:info: Tagging 3.9.0-1 as debian/3.9.0-1
+
+    # Update the tags to BerryNet repo
+    $ git push --tags
     ```
 
 # Setup Development Repository
