@@ -14,7 +14,7 @@
 * Steps to upgrade from 3.8.0 to 3.9.0 release for gbp repo.
 
     ```
-    # Upstream release
+    # Create upstream release
     $ git tag -a v3.9.0
     $ git push --tags
 
