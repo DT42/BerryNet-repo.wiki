@@ -14,6 +14,11 @@
 * Steps to upgrade from 3.8.0 to 3.9.0 release for gbp repo.
 
     ```
+    # 0. Setup ~/.gbp.conf
+    $ cat ~/.gbp.conf 
+    [DEFAULT]
+    pristine-tar = True
+
     # 1. Create upstream release
     $ git tag -a v3.9.0
     $ git push --tags
