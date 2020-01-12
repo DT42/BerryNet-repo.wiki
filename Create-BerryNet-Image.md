@@ -3,7 +3,7 @@ Steps to release BerryNet image
 1. Download and install Raspbian to SD card.
 
     ```
-    host $ unzip -p 2019-04-08-raspbian-stretch.zip | sudo dd of=/dev/sdc bs=4M conv=fsync status=progress
+    host $ unzip -p 2019-07-15-raspbian-buster-berrynet.zip | sudo dd of=/dev/sdc bs=4M conv=fsync status=progress
     ```
 
     Note: Filesystem will be auto-resized in booting.
@@ -43,4 +43,9 @@ Steps to release BerryNet image
     * Delete `/var/log/berrynet/*`
 
 1. Create BerryNet image.
+
+    ```
+    $ sudo dd if=/dev/sdc bs=4M conv=fsync status=progress | zip -9 > /tmp/2019-07-15-raspbian-buster-berrynet.zip
+    ```
+
 1. Upload BerryNet image to data hosting (S3).
