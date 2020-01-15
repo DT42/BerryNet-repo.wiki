@@ -20,6 +20,7 @@
     pristine-tar = True
 
     # 1. Create upstream release
+    #     Remember to update the version in setup.py
     $ git tag -a v3.9.0
     $ git push --tags
 
