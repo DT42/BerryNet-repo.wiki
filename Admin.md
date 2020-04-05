@@ -96,6 +96,8 @@ echo "PASSWORD" | gpg --no-tty --batch --passphrase-fd=0 --default-key BDC8D74E6
     $ dput berrynet <package-changes>
     ```
 
+1. Copy the changes to git-to-s3 working directory (`git-to-s3/git_to_s3_temp/`).
+
 1. Push updates (packages and repo meta) to public repository (hosted on S3)
 
     git-to-s3 is being hosted at https://github.com/bafu/git-to-s3.git
