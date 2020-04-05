@@ -130,3 +130,5 @@ This demand should not happen. Here are the steps if you really need to do this:
     ```
     $ mini-dinstall --no-db -b -c <mini-dinstall-conf>
     ```
+
+1. Delete source and binary packages from S3.
