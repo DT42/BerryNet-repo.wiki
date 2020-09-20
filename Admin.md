@@ -130,3 +130,39 @@ This demand should not happen. Here are the steps if you really need to do this:
     ```
 
 1. Delete source and binary packages from S3.
+
+# Migrate Model Packages for A New Codename
+
+1. Download the source package (`.tar.xz` and `.dsc`) of a model, including
+
+    * `.dsc`
+    * `.tar.gz`
+
+1. Unpack the source package.
+
+        $ dpkg-source -x <package-name-version>.dsc
+        $ debuild -kBDC8D74E641C2BC34632A5F3AB62C67FC0C4CC4C
+
+1. Check the existence of the binary package of the model, including
+
+    * `.build`
+    * `.buildinfo`
+    * `.changes`
+    * `.deb`
+
+1. Put the source and binary packages to local repository.
+
+        $ dput bn-focal <package-name-version>.changes
+
+1. Copy the repository updates to the `git-to-s3` working directory, including
+
+    * the source package
+    * the binary package
+    * the updated repository files 
+
+1. Upload updates to S3.
+
+        $ cd ~/berrynet-repo/focal
+        $ cp -a by-hash Contents-* InRelease Release* Packages* Sources* <package-name-version>* ~/codes/BerryNet-repo/git-to-s3/git_to_s3_temp/focal
+        $ cd ~/codes/BerryNet-repo/git-to-s3/
+        $ python3 git_to_s3.py
