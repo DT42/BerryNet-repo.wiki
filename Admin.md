@@ -143,6 +143,7 @@ This demand should not happen. Here are the steps if you really need to do this:
         $ dpkg-source -x <package-name-version>.dsc
         $ cd <package-name-version>
         $ debuild -kBDC8D74E641C2BC34632A5F3AB62C67FC0C4CC4C
+        $ cd ..
 
 1. Check the existence of the binary package of the model, including
 
