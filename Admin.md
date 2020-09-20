@@ -166,3 +166,8 @@ This demand should not happen. Here are the steps if you really need to do this:
         $ cp -a by-hash Contents-* InRelease Release* Packages* Sources* <package-name-version>* ~/codes/BerryNet-repo/git-to-s3/git_to_s3_temp/focal
         $ cd ~/codes/BerryNet-repo/git-to-s3/
         $ python3 git_to_s3.py
+
+1. Check if the new binary package is available on the BerryNet repository.
+
+        $ sudo apt update
+        $ apt-cache policy <package-name>
