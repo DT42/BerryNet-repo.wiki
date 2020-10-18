@@ -1,30 +1,32 @@
 To testing or debugging a package, local repository is useful.
 
-1. Method 1: Create local repo by mini-dinstall
+# Method 1: Create local repo by mini-dinstall
 
-    ```
-    # If you use Docker, install dependencies first
-    $ apt-get install -y mini-dinstall vim
+        # If you use Docker, install dependencies first
+        $ apt-get install -y mini-dinstall vim
 
-    $ sudo apt install mini-dinstall
+        $ sudo apt install mini-dinstall
 
-    $ cat ~/.dput.cf
-    [local]
-    fqdn = localhost
-    method = local
-    incoming = ~/archive/mini-dinstall/incoming
-    allow_unsigned_uploads = 1
-    post_upload_command = mini-dinstall --batch
+        $ cat ~/.dput.cf
+        [local]
+        fqdn = localhost
+        method = local
+        incoming = ~/archive/mini-dinstall/incoming
+        allow_unsigned_uploads = 1
+        post_upload_command = mini-dinstall --batch
 
-    $ cat ~/.mini-dinstall
-    ...
+        $ cat ~/.mini-dinstall
+        ...
 
-    $ cat /etc/apt/sources.list.d/local.list
-    deb file:///home/debug/archive xenial/
-    deb-src file:///home/debug/archive xenial/
-    ```
+        $ cat /etc/apt/sources.list.d/local.list
+        deb file:///home/debug/archive xenial/
+        deb-src file:///home/debug/archive xenial/
 
-1. Method 2: Create local repo by dpkg-scanpackages
+The mini-dinstall configuration is indicated in the dput configuration.
+
+To provide the passphrase of BerryNet public key automatically, put the passphrase in `<gnupg-dir>/passphrase`.
+
+# Method 2: Create local repo by dpkg-scanpackages
 
     ```
     # If you use Docker, install dependencies first
